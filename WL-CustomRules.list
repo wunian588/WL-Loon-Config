@@ -1,7 +1,5 @@
-# WL Custom Rules
-# Extracted from the user's uploaded WL Loon configuration.
-# Keep policy names aligned with the local [Proxy Group] section.
-
+# Extracted exactly from the uploaded local [Rule] section.
+# Policy names refer to the locally retained [Proxy Group].
 # 原 Surge 自定义域名规则
 DOMAIN,ap.dc-report.cc,选择
 DOMAIN,lzlukvca.cc,选择
@@ -13,7 +11,7 @@ DOMAIN-SUFFIX,api55.gwqqbp.com,选择
 DOMAIN-SUFFIX,gg-gv.com,选择
 DOMAIN-SUFFIX,umengcloud.com,选择
 
-# NiceIOS / Apple / iCloud 直连
+# NiceIOS / Apple / iCloud 直连（使用后缀规则，避免重复精确域名）
 DOMAIN-KEYWORD,niceios,DIRECT
 DOMAIN-SUFFIX,niceios.com,DIRECT
 DOMAIN-SUFFIX,niceios.cn,DIRECT
@@ -23,15 +21,15 @@ DOMAIN-SUFFIX,apple.com,DIRECT
 DOMAIN-SUFFIX,icloud.com,DIRECT
 DOMAIN-SUFFIX,icloud-content.com,DIRECT
 
-# 测速业务
+# 测速业务交由「测速」策略；Cloudflare 探测域名保持直连，避免测速探测绕回代理策略
 DOMAIN-SUFFIX,speedtest.net,测速
 DOMAIN-SUFFIX,fast.com,测速
 DOMAIN,cp.cloudflare.com,DIRECT
 
-# 国内域名
+# 国内域名总规则：优先于远程规则集，避免遗漏常见 .cn 域名
 DOMAIN-SUFFIX,cn,DIRECT
 
-# Microsoft 国际服务
+# Microsoft 国际服务：避免 China.list 的 microsoft 关键词将国际服务误判为国内直连
 DOMAIN-SUFFIX,microsoftonline.com,微软
 DOMAIN-SUFFIX,office.net,微软
 DOMAIN-SUFFIX,office365.com,微软
@@ -58,7 +56,7 @@ DOMAIN-SUFFIX,bard.google.com,AI
 # Apple / MacRumors 新闻资讯
 DOMAIN-SUFFIX,macrumors.com,选择
 
-# 常用海外网站
+# 常用海外网站补充：明确进入节点/业务策略，避免落入兜底
 DOMAIN-SUFFIX,github.com,选择
 DOMAIN-SUFFIX,githubusercontent.com,选择
 DOMAIN-SUFFIX,githubassets.com,选择
@@ -78,7 +76,7 @@ DOMAIN-SUFFIX,onedrive.com,微软
 DOMAIN-SUFFIX,1drv.com,微软
 DOMAIN-SUFFIX,amazon.com,选择
 
-# YouTube Google API
+# YouTube 使用的 Google API 域名：必须放在通用 Google 规则之前
 DOMAIN-SUFFIX,youtube.googleapis.com,油管
 DOMAIN-SUFFIX,youtubeembeddedplayer.googleapis.com,油管
 DOMAIN-SUFFIX,youtubei.googleapis.com,油管
@@ -109,14 +107,13 @@ DOMAIN-SUFFIX,scdn.co,国外
 DOMAIN-SUFFIX,instagram.com,国外
 DOMAIN-SUFFIX,cdninstagram.com,国外
 
-# Cydia / Sileo 软件源
+# Cydia / Sileo 软件源代理（getsileo.app 后缀已覆盖其子域名）
 DOMAIN-SUFFIX,getsileo.app,选择
 DOMAIN,havoc.app,选择
 DOMAIN,chariz.com,选择
 DOMAIN,repo.anamy.gay,选择
 DOMAIN,getzbra.com,选择
 DOMAIN,limneos.net,选择
-DOMAIN,tigisoftware.com,选择
 DOMAIN,sparkdev.me,选择
 DOMAIN,m4fn3.github.io,选择
 DOMAIN,cydia.ichitaso.com,选择
@@ -131,11 +128,11 @@ DOMAIN,cydiageek.yourepo.com,选择
 DOMAIN,cydia.rob311.com,选择
 DOMAIN,dhinakg.github.io,选择
 
-# 国内常用服务
+# 国内常用服务直连
 DOMAIN-SUFFIX,qq.com,DIRECT
 DOMAIN-SUFFIX,tencent.com,DIRECT
 
-# 国内常用网站
+# 国内常用网站补充：明确直连，避免因域名规则缺失而走代理
 DOMAIN-SUFFIX,baidu.com,DIRECT
 DOMAIN-SUFFIX,bdstatic.com,DIRECT
 DOMAIN-SUFFIX,bilibili.com,DIRECT
