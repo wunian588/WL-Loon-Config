@@ -1,5 +1,5 @@
 #!name = WL Remote Core
-#!desc = 远程更新测试：2026-12-05
+#!desc = Remote-managed URL Rewrite and MITM hostname list
 #!author = wunian588
 #!loon_version = 3.5.1(978)
 #!type = normal
