@@ -1,12 +1,12 @@
 # WL Loon Config Repository
 
-This repository hosts optional remote-managed Loon modules. It does not publish a replacement main configuration.
+This repository hosts remote-managed Loon modules. It does not publish a replacement main configuration.
 
-## Remote plugin
+## Remote core plugin
 
-- `Plugins/WL-Remote-URLRewrite.lpx`: redirects `t.co` and `t.me` links to Turrit.
+- `Plugins/WL-Remote-URLRewrite.lpx` manages the Turrit redirects for `t.co` and `t.me`, plus the MITM hostname list.
 - Raw URL: https://raw.githubusercontent.com/wunian588/WL-Loon-Config/main/Plugins/WL-Remote-URLRewrite.lpx
 
-To enable it, add the raw URL as an enabled entry under the local `[Plugin]` section. Remove the two matching local rewrite entries for `t.co` and `t.me` from `[URL Rewrite]` to avoid keeping duplicate copies. Keep node subscriptions, policy groups, and MITM certificate settings local.
+Add the raw URL as an enabled entry under the local `[Plugin]` section. After confirming the plugin is enabled, remove the matching two local rewrite lines and the local `hostname = ...` line from `[MITM]` to avoid duplicate management. Keep `ca-p12` and `ca-passphrase` local. Keep the node subscription and required policy groups local; the main configuration still needs those references.
 
 Never upload a complete main configuration or any node subscription URLs, tokens, passwords, certificates, or private keys.
