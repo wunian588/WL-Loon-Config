@@ -16,11 +16,11 @@ Keep these sections in the local main configuration:
 - [MITM] (local certificate settings and hostname list)
 - [General] (current local network and DNS behavior)
 
-Keep the existing [Remote Rule] subscriptions and add this entry to that section:
+Keep the existing [Remote Rule] subscriptions and add this entry as the FIRST subscription in that section (no policy override):
 
-https://raw.githubusercontent.com/wunian588/WL-Loon-Config/main/WL-CustomRules.list,policy=DIRECT,tag=WL-CustomRules,enabled=true
+https://raw.githubusercontent.com/wunian588/WL-Loon-Config/main/WL-CustomRules.list,tag=WL-CustomRules,enabled=true
 
-IMPORTANT: This is a custom rule file whose rules carry their own policy names. Do not add a policy= override to the subscription line, because that would override the individual rule policies. Confirm the local [Proxy Group] contains every referenced policy name before enabling.
+The rule file retains its individual policy names. Its FINAL fallback is intentionally kept in the local [Rule] section. Confirm the local [Proxy Group] contains every referenced policy name before enabling.
 
 Add this line under the local [Plugin] section:
 
