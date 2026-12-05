@@ -191,4 +191,3 @@ DOMAIN-SUFFIX,coding.net,DIRECT
 # 国内 IP 兜底与异常地址拦截
 GEOIP,CN,DIRECT
 IP-CIDR,0.0.0.0/32,REJECT,no-resolve
-FINAL,🌐 兜底策略
