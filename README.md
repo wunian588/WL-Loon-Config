@@ -1,42 +1,29 @@
 # WL Loon Remote Resources
 
-This repository is public and must contain only non-sensitive resources.
+This public repository contains only non-sensitive resources.
 
-## Remote resources
+## Published resources
 
-- Custom routing rules: https://raw.githubusercontent.com/wunian588/WL-Loon-Config/main/WL-CustomRules.list
 - URL Rewrite plugin: https://raw.githubusercontent.com/wunian588/WL-Loon-Config/main/WL-URLRewrite.lpx
+- Custom rule reference copy: https://raw.githubusercontent.com/wunian588/WL-Loon-Config/main/WL-CustomRules.list
 
-## One-time local configuration
+## Installation
 
-Keep these sections in the local main configuration:
-- [Remote Proxy] (node subscription URLs and credentials)
-- [Remote Filter] (filters that depend on the local subscription name)
-- [Proxy Group] (policy groups referenced by routing rules)
-- [MITM] (local certificate settings and hostname list)
-- [General] (current local network and DNS behavior)
-
-Keep the existing [Remote Rule] subscriptions and add this entry as the FIRST subscription in that section (no policy override):
-
-https://raw.githubusercontent.com/wunian588/WL-Loon-Config/main/WL-CustomRules.list,tag=WL-CustomRules,enabled=true
-
-The rule file retains its individual policy names. Its FINAL fallback is intentionally kept in the local [Rule] section. Confirm the local [Proxy Group] contains every referenced policy name before enabling.
-
-Add this line under the local [Plugin] section:
+Add the URL Rewrite plugin under the local [Plugin] section:
 
 https://raw.githubusercontent.com/wunian588/WL-Loon-Config/main/WL-URLRewrite.lpx,tag=WL-URLRewrite,enabled=true
 
-After the remote plugin is enabled, remove the two matching t.co and t.me rules from the local [URL Rewrite] section to avoid duplicate handling.
+The plugin handles the two t.co and t.me rewrite rules. Remove those same two entries from the local [URL Rewrite] section only after the plugin is installed and verified.
 
-## Update workflow
+The custom rule file is currently published as a reference copy only. Do not subscribe it yet: the current main configuration has several ordered remote rule sets and a local final rule, so moving custom rules remotely requires a deliberate full rule-order redesign. Keep the original [Rule] and [Remote Rule] sections local for now to preserve routing precedence.
 
-1. Make rule or rewrite changes in ChatGPT.
-2. Validate the changes against the local policy-group names and Loon syntax.
-3. Commit the updated .list or .lpx file here.
-4. In Loon, update subscriptions/plugins. No full main-configuration replacement is required.
+## Keep local
 
-## Security
+- [Remote Proxy]: subscription URLs and credentials
+- [Remote Filter]: filters bound to local subscriptions
+- [Proxy Group]: policy names referenced by rules
+- [Rule] and [Remote Rule]: current precedence and final fallback
+- [MITM]: certificate settings and hostname list
+- [General]: DNS and network behavior
 
-- Never commit node subscription URLs, tokens, passwords, certificates, private keys, or account-specific configuration.
-- Never upload the full .lcf main configuration.
-- Keep node subscriptions, proxy groups, filters, General and MITM local.
+Never commit node subscription URLs, tokens, passwords, certificates, private keys, or the full main configuration.
