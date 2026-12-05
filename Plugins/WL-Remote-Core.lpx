@@ -1,0 +1,13 @@
+#!name = WL Remote Core
+#!desc = Remote-managed URL Rewrite and MITM hostname list
+#!author = wunian588
+#!loon_version = 3.5.1(978)
+#!type = normal
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/t\.co\/(.+)/i as urlMatch then redirect(302, "turrit://resolve?domain=t.co/${urlMatch.1}")
+request if ${url} ~= /^https?:\/\/t\.me\/(.+)/i as urlMatch then redirect(302, "turrit://resolve?domain=t.me/${urlMatch.1}")
+
+[MITM]
+hostname = cnlogs.umengcloud.com,t.co,t.me,boxjs.com,-*.apple.com,-*.icloud.com,-*.niceios.com,-*.niceios.cn,-*.niceios.co,-*.niceios.io
+skip-server-cert-verify = false
